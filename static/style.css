@@ -1,0 +1,79 @@
+:root {
+
+
+.card {
+background: var(--card);
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+
+label {
+margin-top: 15px;
+display: block;
+font-weight: 500;
+}
+
+
+input, select, textarea {
+width: 100%;
+margin-top: 6px;
+padding: 8px;
+border-radius: 6px;
+border: 1px solid var(--border);
+background: transparent;
+color: var(--text);
+}
+
+
+button {
+margin-top: 20px;
+padding: 10px 18px;
+border: none;
+border-radius: 6px;
+background: var(--primary);
+color: white;
+cursor: pointer;
+}
+
+
+button:hover { background: var(--primary-dark); }
+
+
+small { color: #94a3b8; }
+
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 20px;
+}
+
+
+th, td {
+border: 1px solid var(--border);
+padding: 8px;
+text-align: center;
+}
+
+
+th { background: rgba(0,0,0,0.05); }
+
+
+footer {
+text-align: center;
+padding: 15px;
+font-size: 14px;
+color: #94a3b8;
+}
+
+
+.theme-toggle {
+background: rgba(255,255,255,0.2);
+border: none;
+padding: 6px 10px;
+border-radius: 6px;
+cursor: pointer;
+color: white;
+}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Status VM{% endblock %}
+{% block content %}
+<h2>Status VM : {{ vm_name }}</h2>
+<div id="status">Chargement...</div>
+<script>
+ const vm = "{{ vm_name }}";
+  async function poll(){
+    const r = await fetch('/api/status/'+encodeURIComponent(vm));
+    const j = await r.json();
+    let html = '';
+    if (!j.ok) {
+      html = 'Erreur : ' + (j.error || 'inconnue');
+      document.getElementById('status').innerText = html;
+      return;
+    }
+    html += 'Actif: ' + (j.active ? 'oui' : 'non') + '<br>';
+    if (j.ip) {
+      html += '<strong>IP: ' + j.ip + '</strong><br>';
+    } else {
+      html += 'IP non encore disponible. (message: ' + (j.error || 'en attente') + ')<br>';
+    }
+    document.getElementById('status').innerHTML = html;
+    if (!j.ip) setTimeout(poll, 3000);
+  }
+  poll();
+</script>
+{% endblock %}

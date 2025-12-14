@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}MiniCloud{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+
+
+<header>
+<div>
+<strong>MiniCloud IaaS</strong>
+<nav>
+<a href="/">Accueil</a>
+<a href="/deploy">Déployer</a>
+<a href="/monitor">Monitoring</a>
+</nav>
+</div>
+<button class="theme-toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+</header>
+
+
+<div class="container">
+<div class="card">
+{% block content %}{% endblock %}
+</div>
+</div>
+
+
+<footer>INF4107 – Mini Cloud</footer>
+
+
+<script>
+function toggleTheme(){
+const html = document.documentElement;
+const t = html.getAttribute('data-theme');
+html.setAttribute('data-theme', t === 'dark' ? 'light' : 'dark');
+}
+</script>
+
+
+</body>
+</html>

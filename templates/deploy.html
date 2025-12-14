@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Déployer VM{% endblock %}
+{% block content %}
+<h2>Déployer une VM</h2>
+<form method="post">
+<label>Hostname<input name="hostname" required></label>
+<label>Username<input name="username" value="ubuntu"></label>
+
+
+<label>Authentification
+<select name="auth_type" id="auth_type" onchange="toggleAuth()">
+<option value="password">Mot de passe</option>
+<option value="ssh">Clé SSH</option>
+</select>
+</label>
+
+
+<div id="pass_div">
+<label>Mot de passe<input type="password" name="password"></label>
+</div>
+
+
+<div id="ssh_div" style="display:none">
+<label>Clé publique SSH<textarea name="ssh_key"></textarea></label>
+</div>
+
+
+<label>RAM (Mo)<input name="ram" value="2048"></label>
+<label>vCPUs<input name="vcpus" value="2"></label>
+<label>Disque (GB)<input name="disk" value="10"></label>
+
+
+<button type="submit">🚀 Lancer le déploiement</button>
+</form>
+
+
+<script>
+function toggleAuth(){
+const a = auth_type.value;
+pass_div.style.display = a==='password'?'block':'none';
+ssh_div.style.display = a==='ssh'?'block':'none';
+}
+</script>
+{% endblock %}

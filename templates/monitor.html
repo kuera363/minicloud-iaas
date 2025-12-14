@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Monitoring{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+{% block content %}
+<h2>Monitoring des VMs</h2>
+<table id="vmtable"><thead><tr><th>Nom</th><th>État</th><th>vCPU</th><th>RAM</th><th>Action</th></tr></thead><tbody></tbody></table>
+<canvas id="cpuChart" height="120"></canvas>
+<canvas id="memChart" height="120"></canvas>
+<script>
+ async function refreshList(){
+    const r = await fetch('/api/vms');
+    const list = await r.json();
+    const tb = document.querySelector('#vmtable tbody');
+    tb.innerHTML = '';
+    list.forEach(vm => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${vm.name}</td><td>${vm.active? 'running':'shut'}</td><td>${vm.vcpus}</td><td>${vm.mem_kb}</td><td>
+        <button onclick="showMetrics('${vm.name}')">Voir métriques</button>
+      </td>`;
+      tb.appendChild(tr);
+    });
+  }
+  refreshList();
+  setInterval(refreshList, 10000);
+
+  let cpuChart, memChart, timer;
+  async function showMetrics(vm){
+    document.getElementById('charts').style.display = 'block';
+    document.getElementById('vmname').innerText = vm;
+    const ctxCpu = document.getElementById('cpuChart').getContext('2d');
+    const ctxMem = document.getElementById('memChart').getContext('2d');
+    if (cpuChart) { cpuChart.destroy(); memChart.destroy(); clearInterval(timer); }
+    cpuChart = new Chart(ctxCpu, {type:'line', data:{labels:[], datasets:[{label:'cpu_time_ns', data:[], fill:false}]}, options:{}});
+    memChart = new Chart(ctxMem, {type:'line', data:{labels:[], datasets:[{label:'mem_rss_kb', data:[], fill:false}]}, options:{}});
+    timer = setInterval(async ()=>{
+      const r = await fetch('/api/metrics/'+encodeURIComponent(vm));
+      const j = await r.json();
+      const t = new Date().toLocaleTimeString();
+      cpuChart.data.labels.push(t); cpuChart.data.datasets[0].data.push(j.cpu_time_ns || 0);
+      memChart.data.labels.push(t); memChart.data.datasets[0].data.push(j.mem_rss_kb || 0);
+      if (cpuChart.data.labels.length>30){ cpuChart.data.labels.shift(); cpuChart.data.datasets[0].data.shift(); memChart.data.labels.shift(); memChart.data.datasets[0].data.shift(); }
+      cpuChart.update(); memChart.update();
+    }, 3000);
+  }
+</script>
+{% endblock %}
